@@ -1,7 +1,14 @@
 from flask import Flask, render_template, request
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import os
 
 app = Flask(__name__)
+
+app.config['UPLOAD_FOLDER'] = 'static'
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
 @app.route('/')
 def home():
@@ -9,17 +16,20 @@ def home():
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
-    file = request.files['file']
+    file = request.files.get('file')
 
-    if file.filename == '':
-        return "No file selected"
+    if not file or file.filename == '':
+        return "Please select a CSV file"
+
+    if not file.filename.lower().endswith('.csv'):
+        return "Please upload a CSV file only"
 
     try:
         df = pd.read_csv(file)
 
         rows = len(df)
         columns = len(df.columns)
-        missing = df.isnull().sum().sum()
+        missing = int(df.isnull().sum().sum())
 
         preview = df.head().to_html(
             classes='table',
@@ -30,13 +40,27 @@ def analyze():
             classes='table'
         )
 
+        numeric = df.select_dtypes(include='number')
+
+        graph = None
+
+        if not numeric.empty:
+            plt.figure(figsize=(8, 5))
+            numeric.hist(figsize=(10, 7))
+            plt.tight_layout()
+
+            graph = 'graph.png'
+            plt.savefig(os.path.join('static', graph))
+            plt.close('all')
+
         return render_template(
             'result.html',
             rows=rows,
             columns=columns,
             missing=missing,
             preview=preview,
-            summary=summary
+            summary=summary,
+            graph=graph
         )
 
     except Exception as e:
