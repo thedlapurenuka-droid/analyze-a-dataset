@@ -1,45 +1,57 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dataset Analysis Results</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+\<!DOCTYPE html>
 
-    <header>
-        <h1>Dataset Analysis Results</h1>
-        <p>Your dataset has been analyzed successfully!</p>
-    </header>
+\<html> \<head>     \<title>Dataset Analysis Results\</title>     \<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> \</head> \<body>
 
-    <div class="container">
-        <h2>Dataset Overview</h2>
+```
+<header>
+    <h1>Dataset Analysis Results</h1>
+    <p>Your dataset has been analyzed successfully!</p>
+</header>
 
-        <div class="stats">
-            <div class="card">
-                <h3>Total Rows</h3>
-                <p>{{ rows }}</p>
-            </div>
+<div class="container">
 
-            <div class="card">
-                <h3>Total Columns</h3>
-                <p>{{ columns }}</p>
-            </div>
+    <h2>Dataset Overview</h2>
 
-            <div class="card">
-                <h3>Missing Values</h3>
-                <p>{{ missing }}</p>
-            </div>
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Rows</h3>
+            <p>{{ rows }}</p>
         </div>
 
-        <h2>Dataset Preview</h2>
-        {{ preview|safe }}
+        <div class="card">
+            <h3>Total Columns</h3>
+            <p>{{ columns }}</p>
+        </div>
 
-        <h2>Statistical Summary</h2>
-        {{ summary|safe }}
+        <div class="card">
+            <h3>Missing Values</h3>
+            <p>{{ missing }}</p>
+        </div>
 
-        <br>
-        <a href="/">Upload Another Dataset</a>
     </div>
 
-</body>
-</html>
+    <h2>Dataset Preview</h2>
+    {{ preview|safe }}
+
+    <h2>Statistical Summary</h2>
+    {{ summary|safe }}
+
+    {% if graph %}
+    <h2>Data Visualization</h2>
+
+    <img src="{{ url_for('static', filename=graph) }}"
+         alt="Dataset Graph"
+         style="max-width:100%;">
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="/">Upload Another Dataset</a>
+
+</div>
+```
+
+\</body>
+\</html>
