@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Dataset History</h1>
+        <p>Previously Uploaded Datasets</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Upload History</h2>
+
+        {% if history %}
+
+        <table class="table">
+            <tr>
+                <th>ID</th>
+                <th>Filename</th>
+                <th>Rows</th>
+                <th>Columns</th>
+                <th>Missing Values</th>
+                <th>Upload Date</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>{{ item[4] }}</td>
+                <td>{{ item[5] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+
+        <p>No datasets uploaded yet.</p>
+
+        {% endif %}
+
+        <br>
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
