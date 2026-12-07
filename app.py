@@ -35,6 +35,23 @@ create_database()
 @app.route('/')
 def home():
     return render_template('index.html')
+    @app.route('/history')
+def history():
+
+    conn = sqlite3.connect(DATABASE)
+
+    cursor = conn.execute(
+        'SELECT * FROM dataset_history ORDER BY id DESC'
+    )
+
+    records = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'history.html',
+        history=records
+    )
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
