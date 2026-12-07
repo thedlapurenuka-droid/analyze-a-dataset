@@ -7,9 +7,10 @@ import sqlite3
 import os
 from datetime import datetime
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='templates')
 
 os.makedirs('database', exist_ok=True)
+os.makedirs('static', exist_ok=True)
 
 DATABASE = 'database/dataset_history.db'
 
@@ -32,12 +33,14 @@ def create_database():
 
 create_database()
 
+
 @app.route('/')
 def home():
     return render_template('index.html')
-    @app.route('/history')
-def history():
 
+
+@app.route('/history')
+def history():
     conn = sqlite3.connect(DATABASE)
 
     cursor = conn.execute(
@@ -53,9 +56,9 @@ def history():
         history=records
     )
 
+
 @app.route('/analyze', methods=['POST'])
 def analyze():
-
     file = request.files.get('file')
 
     if not file or file.filename == '':
@@ -123,6 +126,7 @@ def analyze():
 
     except Exception as e:
         return f"Error analyzing dataset: {e}"
+
 
 if __name__ == '__main__':
     app.run(debug=True)
