@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dataset Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Dataset Analysis Results</h1>
+        <p>Your dataset has been analyzed successfully!</p>
+    </header>
+
+    <div class="container">
+        <h2>Dataset Overview</h2>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Rows</h3>
+                <p>{{ rows }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Columns</h3>
+                <p>{{ columns }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Missing Values</h3>
+                <p>{{ missing }}</p>
+            </div>
+        </div>
+
+        <h2>Dataset Preview</h2>
+        {{ preview|safe }}
+
+        <h2>Statistical Summary</h2>
+        {{ summary|safe }}
+
+        <br>
+        <a href="/">Upload Another Dataset</a>
+    </div>
+
+</body>
+</html>
