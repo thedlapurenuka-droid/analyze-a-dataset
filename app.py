@@ -3,12 +3,34 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import sqlite3
 import os
+from datetime import datetime
 
 app = Flask(__name__)
 
-app.config['UPLOAD_FOLDER'] = 'static'
-app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
+os.makedirs('database', exist_ok=True)
+
+DATABASE = 'database/dataset_history.db'
+
+def create_database():
+    conn = sqlite3.connect(DATABASE)
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS dataset_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            filename TEXT,
+            rows INTEGER,
+            columns INTEGER,
+            missing INTEGER,
+            upload_date TEXT
+        )
+    ''')
+
+    conn.commit()
+    conn.close()
+
+create_database()
 
 @app.route('/')
 def home():
@@ -16,6 +38,7 @@ def home():
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
+
     file = request.files.get('file')
 
     if not file or file.filename == '':
@@ -25,6 +48,8 @@ def analyze():
         return "Please upload a CSV file only"
 
     try:
+        filename = os.path.basename(file.filename)
+
         df = pd.read_csv(file)
 
         rows = len(df)
@@ -45,13 +70,29 @@ def analyze():
         graph = None
 
         if not numeric.empty:
-            plt.figure(figsize=(8, 5))
             numeric.hist(figsize=(10, 7))
             plt.tight_layout()
 
             graph = 'graph.png'
             plt.savefig(os.path.join('static', graph))
             plt.close('all')
+
+        conn = sqlite3.connect(DATABASE)
+
+        conn.execute('''
+            INSERT INTO dataset_history
+            (filename, rows, columns, missing, upload_date)
+            VALUES (?, ?, ?, ?, ?)
+        ''', (
+            filename,
+            rows,
+            columns,
+            missing,
+            datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        ))
+
+        conn.commit()
+        conn.close()
 
         return render_template(
             'result.html',
