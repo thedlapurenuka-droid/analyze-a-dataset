@@ -13,8 +13,8 @@ header {
 
 .container {
     background: white;
-    width: 60%;
-    margin: 50px auto;
+    width: 85%;
+    margin: 40px auto;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 3px 10px #ccc;
@@ -35,4 +35,52 @@ button {
 
 button:hover {
     background: #16275c;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #e8efff;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 150px;
+}
+
+.card p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px auto;
+    overflow-x: auto;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.table th {
+    background: #253b80;
+    color: white;
+}
+
+a {
+    color: #253b80;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 15px;
+    }
 }
